@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juegos de antaño · Grado 3° · Período 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@500;700;800&amp;display=swap">
+<style>
+:root{
+  --paper:#FFF4DC; --card:#FFFFFF; --ink:#26194A; --ink2:#4A3D75; --line:#E8D9B8;
+  --tomato:#F2542D; --sun:#FFB400; --teal:#0E9F94; --violet:#6A47E0; --pink:#FF6FA5;
+  --forma:var(--teal); --cuerpo:var(--violet); --antano:var(--tomato); --gran:#E59A00;
+  --r:22px; --display:'Fredoka','Trebuchet MS',system-ui,sans-serif; --body:'Nunito','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){ --paper:#171232; --card:#241C4A; --ink:#FFF4DC; --ink2:#D9CFF5; --line:#3B3068; --gran:#FFB400; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:600 17px/1.5 var(--body);
+  background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb,var(--ink) 9%,transparent) 1.5px, transparent 0);background-size:26px 26px;}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:18px}
+.brand i{display:grid;place-items:center;width:40px;height:40px;background:var(--tomato);color:#fff;border:3px solid var(--ink);border-radius:12px;font-style:normal;transform:rotate(-6deg)}
+.tools{display:flex;gap:8px;align-items:center}
+.chipbtn{border:3px solid var(--ink);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;box-shadow:0 3px 0 var(--ink)}
+.chipbtn[aria-pressed=true]{background:var(--sun);color:#26194A}
+.mini{font-size:14px}
+/* hero */
+.hero{padding:clamp(28px,6vw,56px) 0 20px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.tag{display:inline-block;background:var(--ink);color:var(--paper);font-family:var(--display);font-weight:600;padding:6px 16px;border-radius:999px;font-size:15px;letter-spacing:.04em}
+.hero h1{font-size:clamp(40px,7.4vw,84px);margin:14px 0 10px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--tomato);display:inline-block;transform:rotate(-2deg);text-shadow:4px 4px 0 var(--sun)}
+.q{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);padding:16px 20px;box-shadow:6px 6px 0 var(--ink);max-width:560px}
+.q small{display:block;font-family:var(--display);color:var(--violet);font-size:15px;letter-spacing:.06em;margin-bottom:4px}
+.q p{margin:0;font-size:19px;font-weight:800}
+.stickers{position:relative;height:300px}
+.sticker{position:absolute;display:grid;place-items:center;border:4px solid var(--ink);border-radius:50%;box-shadow:5px 5px 0 var(--ink);font-size:56px;animation:bob 4s ease-in-out infinite}
+.s1{width:130px;height:130px;background:var(--sun);left:6%;top:4%;transform:rotate(-8deg)}
+.s2{width:150px;height:150px;background:var(--pink);right:2%;top:12%;animation-delay:-1s;font-size:64px}
+.s3{width:120px;height:120px;background:var(--teal);left:34%;bottom:0;animation-delay:-2s}
+.s4{width:84px;height:84px;background:var(--violet);right:30%;top:-2%;font-size:38px;animation-delay:-3s}
+@keyframes bob{50%{translate:0 -10px;rotate:4deg}}
+/* progress */
+.prog{margin:8px 0 6px}
+.prog .box{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;background:var(--card);border:3px solid var(--ink);border-radius:var(--r);padding:14px 20px;box-shadow:6px 6px 0 var(--ink)}
+.bar{flex:1 1 240px;height:22px;background:var(--paper);border:3px solid var(--ink);border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--tomato) 0 14px,var(--sun) 14px 28px);transition:width .6s}
+.prog b{font-family:var(--display);font-size:22px}
+/* map */
+.sec{padding:34px 0}
+.sec h2{font-size:clamp(30px,5vw,46px);margin-bottom:6px}
+.sec .lead{margin:0 0 22px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.legend span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:3px 12px}
+.legend i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px;counter-reset:s}
+.st{position:relative}
+.st:nth-child(4n+2){translate:0 14px}.st:nth-child(4n+3){translate:0 -6px}.st:nth-child(4n+4){translate:0 12px}
+.stbtn{width:100%;text-align:left;border:3px solid var(--ink);border-radius:var(--r);background:var(--card);padding:16px 16px 18px;box-shadow:5px 5px 0 var(--ink);transition:transform .15s, box-shadow .15s;position:relative;min-height:190px;display:flex;flex-direction:column;gap:6px}
+.stbtn:hover{transform:translate(-2px,-3px) rotate(-.6deg);box-shadow:8px 9px 0 var(--ink)}
+.stbtn .n{position:absolute;top:-14px;left:14px;min-width:44px;height:44px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;font-family:var(--display);font-weight:700;font-size:20px;color:#fff;background:var(--c)}
+.stbtn .em{font-size:44px;line-height:1;margin-top:10px}
+.stbtn h3{font-size:21px}.stbtn p{margin:0;font-size:14.5px;color:var(--ink2);font-weight:700}
+.stbtn .band{position:absolute;inset:auto 0 0 0;height:10px;background:var(--c);border-radius:0 0 18px 18px}
+.stbtn .done{position:absolute;top:10px;right:10px;width:34px;height:34px;display:none;place-items:center;background:var(--sun);border:3px solid var(--ink);border-radius:50%;font-weight:800;color:#26194A;transform:rotate(12deg)}
+.st.ok .done{display:grid}
+.u-forma{--c:var(--forma)}.u-cuerpo{--c:var(--cuerpo)}.u-antano{--c:var(--antano)}.u-gran{--c:var(--gran)}
+/* pasaporte */
+.pasa{background:var(--ink);color:var(--paper);border-radius:34px;padding:clamp(22px,4vw,40px);position:relative;overflow:hidden}
+.pasa h2{color:var(--sun)}.pasa .lead{color:#D9CFF5}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:16px;margin-top:10px}
+.stamp{aspect-ratio:1;border:4px dashed #8E7FD0;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:15px;color:#BDB2EC;padding:8px;background:transparent;transition:.3s}
+.stamp b{display:block;font-size:30px}
+.stamp.on{border:4px solid var(--paper);background:var(--c);color:#fff;transform:rotate(-8deg);animation:pop .5s}
+.stamp.on:nth-child(even){transform:rotate(7deg)}
+@keyframes pop{0%{scale:.4;opacity:0}70%{scale:1.18}100%{scale:1;opacity:1}}
+.msg{margin-top:16px;font-family:var(--display);font-size:22px;color:var(--sun);min-height:30px}
+/* ruleta */
+.roulette{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.panel{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink);padding:20px}
+.rwheel{display:grid;place-items:center;text-align:center;gap:10px;min-height:230px}
+.rwheel .big{font-size:76px;line-height:1}
+.bigbtn{background:var(--tomato);color:#fff;border:3px solid var(--ink);border-radius:999px;font-family:var(--display);font-weight:700;font-size:20px;padding:12px 26px;box-shadow:0 5px 0 var(--ink)}
+.bigbtn:active{translate:0 4px;box-shadow:0 1px 0 var(--ink)}
+.bigbtn.alt{background:var(--sun);color:#26194A}
+.teach{background:var(--card);border:3px dashed var(--ink);border-radius:var(--r);padding:20px}
+.teach h3{font-size:24px;margin-bottom:8px}
+.teach ul{margin:6px 0 12px;padding-left:20px}
+.teach li{margin:3px 0;font-size:16px}
+footer{padding:30px 0 60px;color:var(--ink2);font-size:14px;text-align:center}
+/* dialog */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(20,10,50,.62);display:none;padding:clamp(8px,3vw,28px);overflow:auto}
+.ov.open{display:block}
+.sheet{max-width:880px;margin:0 auto;background:var(--paper);border:4px solid var(--ink);border-radius:30px;box-shadow:10px 10px 0 var(--ink);overflow:hidden;animation:rise .35s}
+@keyframes rise{from{translate:0 12px;opacity:0}}
+.shead{background:var(--c);color:#fff;padding:22px clamp(18px,4vw,34px) 26px;position:relative;border-bottom:4px solid var(--ink)}
+.shead .tp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.shead .pill{background:var(--ink);color:#fff;border-radius:999px;padding:4px 14px;font-family:var(--display);font-size:15px}
+.shead h2{font-size:clamp(30px,6vw,52px);margin:10px 0 2px}.shead p{margin:0;font-weight:800;opacity:.95}
+.shead .big{position:absolute;right:20px;bottom:6px;font-size:clamp(70px,14vw,120px);opacity:.9;rotate:8deg}
+.close{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:var(--card);color:var(--ink);font-size:22px;font-weight:800;display:grid;place-items:center;z-index:2}
+.sbody{padding:clamp(16px,3.5vw,30px);display:grid;gap:18px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab{border:3px solid var(--ink);background:var(--card);border-radius:999px;padding:8px 18px;font-family:var(--display);font-weight:600;font-size:18px;box-shadow:0 4px 0 var(--ink)}
+.tab[aria-selected=true]{background:var(--c);color:#fff}
+.clase{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);padding:18px 20px}
+.clase h3{font-size:26px;margin-bottom:10px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.steps li b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;border:3px solid var(--ink);font-family:var(--display)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mini-card{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px 16px}
+.mini-card h4{font-family:var(--display);font-size:18px;margin:0 0 4px;color:var(--c)}
+.mini-card p,.mini-card ul{margin:0;font-size:16px}.mini-card ul{padding-left:18px}
+.reto{background:var(--sun);color:#26194A;border:3px solid var(--ink);border-radius:var(--r);padding:16px 20px;box-shadow:5px 5px 0 var(--ink)}
+.reto h4{font-family:var(--display);font-size:22px;margin:0 0 4px}.reto p{margin:0;font-weight:800}
+.sellar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.nav2{display:flex;gap:10px}
+.tdoc{background:var(--card);border:3px dashed var(--ink);border-radius:var(--r);padding:14px 18px;font-size:15px}
+.tdoc h4{font-family:var(--display);font-size:20px;margin:0 0 6px}.tdoc h5{margin:10px 0 2px;font-size:15px;color:var(--violet)}
+.tdoc ul{margin:2px 0 6px;padding-left:18px}.tdoc p{margin:2px 0}
+.hide-doc .tdoc,.hide-doc .teach{display:none}
+.quiz{background:var(--card);border:4px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink);padding:18px 20px}
+.quiz h3{font-size:26px;margin-bottom:6px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--display);font-size:18px;margin-bottom:8px}
+.qbar{height:14px;border:3px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden;margin-bottom:14px}
+.qbar span{display:block;height:100%;background:var(--teal);transition:width .4s}
+.qq{font-size:20px;font-weight:800;margin:0 0 12px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:3px solid var(--ink);background:var(--paper);border-radius:16px;padding:12px 16px;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--ink);transition:.15s}
+.opt:hover:not(:disabled){background:var(--sun);color:#26194A}
+.opt.good{background:#2BB673;color:#fff}.opt.bad{background:#E5484D;color:#fff;animation:shake .4s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{translate:-6px 0}75%{translate:6px 0}}
+.fb{margin:12px 0 0;padding:10px 14px;border-radius:14px;border:3px solid var(--ink);background:var(--paper);font-weight:800}
+.qres{text-align:center}.qres .st{font-size:clamp(26px,6vw,44px);letter-spacing:2px;word-break:break-all;line-height:1.3}
+.qres .big2{font-family:var(--display);font-size:30px;margin:6px 0}
+.intbtn{display:flex;align-items:center;gap:12px;margin-top:18px;max-width:560px;width:100%;text-align:left;background:var(--violet);color:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:14px 18px;box-shadow:6px 6px 0 var(--ink);font-family:var(--display);font-weight:700;font-size:clamp(15px,2.4vw,18px);line-height:1.2;letter-spacing:.02em;transition:.15s}
+.intbtn:hover{transform:translate(-2px,-3px);box-shadow:8px 9px 0 var(--ink)}
+.intbtn .ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);font-size:22px}
+.intbtn .go{margin-left:auto;font-size:22px}
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ig figure{margin:0;background:var(--card);border:3px solid var(--ink);border-radius:18px;overflow:hidden;text-align:center}
+.ig svg{display:block;width:100%;height:auto}
+.ig figcaption{padding:8px 10px 12px;font-family:var(--display);font-weight:600;font-size:16px}
+.bigq{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:18px 22px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--sun)}
+.bigq small{display:block;font-family:var(--display);color:var(--sun);letter-spacing:.06em;margin-bottom:6px}
+.bigq p{margin:0;font-size:clamp(18px,2.8vw,22px);font-weight:800;line-height:1.35}
+.xp{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);padding:16px 20px;display:grid;gap:4px}
+.xp .per{display:inline-block;justify-self:start;background:var(--tomato);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:3px 14px;font-family:var(--display);font-weight:700}
+.xp h4{font-family:var(--display);font-size:26px;margin:6px 0 0;color:var(--violet)}
+.xp p{margin:0;font-size:18px;font-weight:800}
+.welc{background:var(--sun);color:#26194A;border:4px solid var(--ink);border-radius:30px;box-shadow:8px 8px 0 var(--ink);padding:clamp(18px,3.5vw,32px);display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,3vw,28px);align-items:center;position:relative}
+.welc .wave{font-size:clamp(56px,9vw,96px);line-height:1;animation:bob 4s ease-in-out infinite}
+.welc h2{font-size:clamp(28px,5vw,44px);margin-bottom:8px}
+.welc p{margin:0 0 8px;font-size:18px;font-weight:800}
+.welc ul{margin:8px 0 10px;padding-left:22px}.welc li{margin:2px 0;font-weight:800}
+.welc .sign{font-family:var(--display);font-weight:700;font-size:20px;margin:6px 0 0}
+@media (max-width:560px){.welc{grid-template-columns:1fr}.welc .wave{font-size:60px}}
+.ind{display:grid;gap:16px}
+.indl{list-style:none;margin:0;padding:0}.indl li{padding:12px 0;border-bottom:2px dashed var(--line)}.indl li:last-child{border:0;padding-bottom:0}.indl li:first-child{padding-top:0}
+.indl .kid{font-family:var(--display);font-size:19px;font-weight:600;margin:0 0 4px}.indl .off{margin:0;font-size:15px;color:var(--ink2)}
+.indl .wk{display:inline-block;margin-top:6px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:1px 12px;font-size:14px;font-weight:800}
+.unc.indd .nm{font-size:20px}
+.indc{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.indc>h3{background:var(--c);color:#fff;padding:12px 18px;font-size:22px;border-bottom:3px solid var(--ink)}
+.indc ul{list-style:none;margin:0;padding:6px 18px 12px}
+.indc li{padding:12px 0;border-bottom:2px dashed var(--line)}.indc li:last-child{border:0}
+.indc .kid{font-family:var(--display);font-size:19px;font-weight:600;margin:0 0 4px}
+.indc .off{margin:0;font-size:15px;color:var(--ink2)}
+.indc .wk{display:inline-block;margin-top:6px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:1px 12px;font-size:14px;font-weight:800}
+.uni{display:grid;gap:14px;max-width:820px}
+.unc{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.unc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card);border-left:14px solid var(--c)}
+.unc summary::-webkit-details-marker{display:none}
+.unc summary h3{flex:1;margin:0;font-size:clamp(17px,2.6vw,22px)}
+.unc summary .rngs{font-family:var(--display);font-weight:600;color:var(--c);font-size:15px;white-space:nowrap}
+.unc summary .arr{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);color:#26194A;font-weight:800;transition:transform .25s}
+.unc[open] summary .arr{transform:rotate(180deg)}
+.unc[open] summary{background:var(--c);color:#fff;border-bottom:3px solid var(--ink)}
+.unc[open] summary .rngs{color:#fff}
+.unc .inner{padding:14px 18px 18px 30px;animation:rise .3s}
+.unc .nm{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;border:3px solid var(--ink);font-family:var(--display);font-weight:700}
+.unc[open] .nm{background:#fff;color:var(--ink)}
+.unc p{margin:0 0 10px;font-size:16px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:2px 11px;font-weight:800;font-size:14px}
+.chips button:hover{background:var(--c);color:#fff}
+.qtag{display:inline-block;background:var(--violet);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:1px 12px;font-family:var(--display);font-size:14px;margin-bottom:8px}
+.qtxt{width:100%;min-height:110px;margin-top:6px;border:3px solid var(--ink);border-radius:16px;padding:12px;font:600 17px/1.4 var(--body);background:var(--paper);color:var(--ink);resize:vertical}
+.qw{margin-top:16px;text-align:left}.qw h4{font-family:var(--display);font-size:21px;margin:0 0 4px}.qw p{margin:0 0 6px;font-size:16px}
+.gfind{width:100%;max-width:420px;border:3px solid var(--ink);border-radius:999px;padding:10px 18px;font:700 17px var(--body);background:var(--paper);color:var(--ink);margin-bottom:14px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.gt{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:12px 14px}
+.gt .t{font-family:var(--display);font-weight:700;font-size:20px}.gt p{margin:2px 0 6px;font-size:15.5px}
+.gt .wk{display:inline-block;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:13px;font-weight:800}
+.gnone{display:none;font-weight:800}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:99;width:100%;height:100%}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.stickers{height:170px;order:-1}.s1{width:90px;height:90px;font-size:40px}.s2{width:104px;height:104px;font-size:46px}.s3{width:84px;height:84px;font-size:36px}.s4{display:none}
+  .path{grid-template-columns:repeat(2,1fr)}.st{translate:none!important}.roulette{grid-template-columns:1fr}}
+@media (max-width:480px){.path{grid-template-columns:1fr}.stbtn{min-height:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="hide-doc">
+<header class="topbar"><div class="wrap">
+  <div class="brand"><i aria-hidden="true">EF</i><span>Educación Física · 3°</span></div>
+  <div class="tools">
+    <button class="chipbtn mini" id="docBtn" aria-pressed="false" title="Muestra la planeación completa para el docente">👩‍🏫 Vista docente</button>
+  </div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="tag">GRADO 3° · PERÍODO 1 · 13 SEMANAS</span>
+    <h1>Juegos de <em>antaño</em>,<br>¡a mover el cuerpo!</h1>
+    <div class="q"><small>LA PREGUNTA DEL PERÍODO</small><p id="pregunta"></p></div>
+    <button class="intbtn" id="intBtn" aria-haspopup="dialog"><span class="ic" aria-hidden="true">🤝</span><span>INTEGRACIÓN DE ÁREAS DE EDUCACIÓN FÍSICA Y PROJECT FOR CHANGE</span><span class="go" aria-hidden="true">→</span></button>
+  </div>
+  <div class="stickers" aria-hidden="true"><div class="sticker s1">🪢</div><div class="sticker s2">🥔</div><div class="sticker s3">🎯</div><div class="sticker s4">🥁</div></div>
+</div></section>
+
+<section class="sec" style="padding-top:8px"><div class="wrap">
+  <div class="welc" id="bienvenida">
+    <div class="wave" aria-hidden="true">👋</div>
+    <div>
+      <h2>¡Bienvenidos al curso de Educación Física!</h2>
+      <p>Hola, campeones y campeonas de 3°. Durante 13 semanas vamos a jugar, movernos con ritmo y descubrir los juegos de antaño: golosa, costales, cuerda, elástico, balero, pañuelo y muchos más.</p>
+      <p>Aquí vas a aprender a:</p>
+      <ul>
+        <li>cuidar tu cuerpo y controlar tu esfuerzo;</li>
+        <li>jugar en equipo, respetando reglas y turnos;</li>
+        <li>valorarte a ti mismo y a tus compañeros.</li>
+      </ul>
+      <p>Abre cada estación del camino, mira qué haremos en las dos clases de la semana y sella tu pasaporte cuando termines. ¡Nos vemos en el patio!</p>
+      <p class="sign">Tus profes de Educación Física 💛</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="prog"><div class="wrap"><div class="box">
+  <b id="progTxt">0 de 13 semanas</b><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" id="bar"><span></span></div>
+  <button class="chipbtn mini" id="reset" title="Borra tus sellos">↺ Empezar de nuevo</button>
+</div></div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>El camino de las 13 semanas</h2>
+  <p class="lead">Toca una estación para ver qué vamos a hacer en las dos clases de la semana.</p>
+  <div class="legend" aria-hidden="true">
+    <span><i style="background:var(--forma)"></i>Mi cuerpo en forma</span>
+    <span><i style="background:var(--cuerpo)"></i>Mi cuerpo en acción</span>
+    <span><i style="background:var(--antano)"></i>Juegos de antaño</span>
+    <span><i style="background:var(--gran)"></i>Gran circuito y festival</span>
+  </div>
+  <ol class="path" id="path"></ol>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>📚 Unidades temáticas</h2>
+  <p class="lead">Las 13 semanas se organizan en cuatro unidades. Toca una unidad para abrirla y luego la semana que quieras ver.</p>
+  <div class="uni" id="uni"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>🎯 ¿Qué voy a lograr?</h2>
+  <p class="lead">Indicadores de desempeño del período, por competencia. Toca una competencia para abrirla.</p>
+  <div class="uni" id="ind"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>📖 Mi diccionario del movimiento</h2>
+  <p class="lead">Las palabras que vamos a usar en el período, explicadas fácil.</p>
+  <div class="uni" style="max-width:none"><details class="unc u-cuerpo" id="glosd"><summary><span class="nm" aria-hidden="true">📖</span><h3>Abrir el diccionario</h3><span class="rngs" id="gcount"></span><span class="arr" aria-hidden="true">▾</span></summary><div class="inner"><input class="gfind" id="gfind" type="search" placeholder="Buscar una palabra…" aria-label="Buscar una palabra"><div class="gl" id="gl"></div><p class="gnone" id="gnone">No encontré esa palabra.</p></div></details></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="pasa">
+    <h2>🏆 Mi pasaporte de juegos</h2>
+    <p class="lead">Cuando termines una semana, ábrela y toca «¡Lo logré!». Cada sello se pinta en tu pasaporte.</p>
+    <div class="stamps" id="stamps"></div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>🎲 ¿Qué juego practico hoy?</h2>
+  <p class="lead">¿No sabes a qué jugar en casa? Deja que la suerte decida.</p>
+  <div class="roulette">
+    <div class="panel rwheel"><div class="big" id="rEmoji">🎲</div><h3 id="rName">¡Toca el botón!</h3><button class="bigbtn" id="spin">Girar la ruleta</button></div>
+    <div class="panel"><h3 style="font-size:24px;margin-bottom:8px">Cómo se juega</h3><p id="rText" style="margin:0">Aquí aparecerá la explicación del juego que te toque.</p><p id="rWhere" style="margin:12px 0 0;color:var(--violet);font-weight:800"></p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="teach" id="teach"></div>
+</div></section>
+</main>
+<footer>Colegio San José de las Vegas · Educación Física · Grado 3° · Período 1</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="oTitle"><div class="sheet" id="sheet"></div></div>
+<div class="ov" id="ov2" role="dialog" aria-modal="true" aria-labelledby="iTitle"><div class="sheet u-cuerpo" style="--c:var(--violet)">
+<div class="shead"><button class="close" id="close2" aria-label="Cerrar">✕</button><div class="tp"><span class="pill">INTEGRACIÓN</span></div><h2 id="iTitle" style="font-size:clamp(24px,4.6vw,38px)">Educación Física y Project for Change</h2><p>Lo que aprendemos en el cuerpo también construye comunidad.</p></div>
+<div class="sbody">
+<div class="ig"><figure><svg viewBox="0 0 160 120" role="img" aria-hidden="true"><rect width="160" height="120" fill="#FFD9E4"/><path d="M80 98 C30 66 40 34 64 34 C73 34 78 40 80 46 C82 40 87 34 96 34 C120 34 130 66 80 98Z" fill="#F2542D" stroke="#26194A" stroke-width="4" stroke-linejoin="round"/><path d="M34 66 H62 L70 50 L80 80 L88 62 H126" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Cuido mi cuerpo</figcaption></figure><figure><svg viewBox="0 0 160 120" role="img" aria-hidden="true"><rect width="160" height="120" fill="#D9F3EF"/><g stroke="#26194A" stroke-width="4"><circle cx="52" cy="40" r="14" fill="#FFB400"/><circle cx="108" cy="40" r="14" fill="#FF6FA5"/><path d="M30 100 C30 66 74 66 74 100Z" fill="#0E9F94"/><path d="M86 100 C86 66 130 66 130 100Z" fill="#6A47E0"/><path d="M68 84 Q80 74 92 84" fill="none" stroke-linecap="round"/></g><path d="M80 28 C70 18 62 28 72 36 L80 42 L88 36 C98 28 90 18 80 28Z" fill="#F2542D" stroke="#26194A" stroke-width="3"/></svg><figcaption>Amistad</figcaption></figure><figure><svg viewBox="0 0 160 120" role="img" aria-hidden="true"><rect width="160" height="120" fill="#FFF0C2"/><path d="M80 18 L92 46 L122 49 L99 69 L106 98 L80 83 L54 98 L61 69 L38 49 L68 46Z" fill="#FFB400" stroke="#26194A" stroke-width="4" stroke-linejoin="round"/><circle cx="72" cy="58" r="3.5" fill="#26194A"/><circle cx="88" cy="58" r="3.5" fill="#26194A"/><path d="M72 69 Q80 77 88 69" fill="none" stroke="#26194A" stroke-width="3.5" stroke-linecap="round"/></svg><figcaption>Dignidad</figcaption></figure><figure><svg viewBox="0 0 160 120" role="img" aria-hidden="true"><rect width="160" height="120" fill="#E4DCFF"/><g stroke="#26194A" stroke-width="3.5"><circle cx="80" cy="30" r="11" fill="#F2542D"/><circle cx="40" cy="60" r="11" fill="#0E9F94"/><circle cx="120" cy="60" r="11" fill="#FFB400"/><circle cx="55" cy="96" r="11" fill="#FF6FA5"/><circle cx="105" cy="96" r="11" fill="#6A47E0"/><path d="M80 41 L45 50 M80 41 L115 50 M48 70 L53 85 M112 70 L107 85 M66 96 H94" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/></g></svg><figcaption>Comunidad</figcaption></figure><figure><svg viewBox="0 0 160 120" role="img" aria-hidden="true"><rect width="160" height="120" fill="#DDF5D6"/><path d="M80 104 V62" stroke="#26194A" stroke-width="5" stroke-linecap="round"/><path d="M80 66 C50 66 38 46 40 28 C62 28 80 40 80 66Z" fill="#2BB673" stroke="#26194A" stroke-width="4" stroke-linejoin="round"/><path d="M80 78 C104 78 118 60 116 42 C96 42 80 54 80 78Z" fill="#0E9F94" stroke="#26194A" stroke-width="4" stroke-linejoin="round"/><ellipse cx="80" cy="106" rx="34" ry="8" fill="#A0724A" stroke="#26194A" stroke-width="4"/></svg><figcaption>Vida en todas sus formas</figcaption></figure></div>
+<div class="bigq"><small>PREGUNTA PROBLEMATIZADORA INTEGRADORA PARA EL AÑO</small><p>¿De qué manera el cuidado de nuestro cuerpo, la amistad y el reconocimiento de la dignidad propia y de los demás nos permiten crecer juntos como personas responsables, saludables, respetuosas y comprometidas con el bienestar de la comunidad?</p></div>
+<div class="xp"><span class="per">Experiencias de aprendizaje · Primero</span><h4>Sentir</h4><p>Responsabilidad y autoestima. Reconozco mi valor y cuidamos la vida en todas sus formas.</p></div>
+<div class="mini-card" style="--c:var(--violet)"><h4>🏃 ¿Cómo lo vivimos en Educación Física?</h4><p>Jugando: cuidamos el cuerpo (pulso, pausas e hidratación), hacemos amistad al trabajar en equipo y reconocemos la dignidad de todos al respetar reglas, turnos y ritmos de cada compañero.</p></div>
+</div></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script id="data" type="application/json">{"glos": [{"e": "🫀", "t": "Pulso", "d": "Los latidos de mi corazón. Se aceleran cuando me muevo mucho.", "w": [1, 10, 13]}, {"e": "🌬️", "t": "Respiración", "d": "Tomar aire por la nariz y soltarlo por la boca. Me ayuda a calmarme.", "w": [1, 10]}, {"e": "💪", "t": "Esfuerzo", "d": "La energía que pongo al moverme. Puede ser suave o fuerte, y debo ajustarla.", "w": [2, 10]}, {"e": "⏸️", "t": "Pausa", "d": "Un descanso corto para recuperar mi respiración y mi pulso.", "w": [10]}, {"e": "⚖️", "t": "Equilibrio", "d": "Mantener mi cuerpo estable sin caerme.", "w": [3]}, {"e": "🎯", "t": "Coordinación", "d": "Mover varias partes del cuerpo juntas y a tiempo.", "w": [6, 10]}, {"e": "🥁", "t": "Ritmo", "d": "El orden de los sonidos y los movimientos: rápido, lento o con pausas.", "w": [4, 7]}, {"e": "🏃", "t": "Desplazamiento", "d": "Moverme de un lugar a otro: caminar, correr, galopar o deslizarme.", "w": [2]}, {"e": "🦘", "t": "Salto", "d": "Despegar los pies del suelo y caer con control, con rodillas flexionadas.", "w": [2, 6, 7]}, {"e": "🔄", "t": "Giro", "d": "Dar vueltas con el cuerpo: un cuarto, media vuelta o vuelta completa.", "w": [2]}, {"e": "🧭", "t": "Espacio", "d": "El lugar donde me muevo. Puede ser amplio o reducido.", "w": [2, 3]}, {"e": "🧭", "t": "Orientación", "d": "Saber dónde estoy y hacia dónde voy: adelante, atrás, derecha e izquierda.", "w": [3]}, {"e": "🪢", "t": "Juego tradicional", "d": "Un juego de antaño que se ha transmitido de abuelos a padres y a niños.", "w": [5, 6, 7, 8, 9, 12]}, {"e": "📜", "t": "Regla", "d": "Un acuerdo que hace que el juego sea justo y seguro para todos.", "w": [5, 9, 11]}, {"e": "🎯", "t": "Puntería", "d": "Lanzar con precisión hacia un objetivo.", "w": [8]}, {"e": "🏁", "t": "Resistencia", "d": "Poder moverme durante más tiempo sin cansarme tan rápido.", "w": [7]}, {"e": "🧠", "t": "Estrategia", "d": "Un plan para atrapar, esquivar o ganar jugando limpio.", "w": [9]}, {"e": "🌟", "t": "Creatividad", "d": "Inventar algo nuevo y mejorarlo entre todos.", "w": [11]}, {"e": "🩹", "t": "Autocuidado", "d": "Lo que hago para cuidar mi cuerpo: pausas, agua, respirar y jugar seguro.", "w": [10]}, {"e": "🤝", "t": "Responsabilidad", "d": "Hacerme cargo de mis actos y cuidar de mí y de los demás.", "w": [5, 10]}, {"e": "💛", "t": "Autoestima", "d": "Reconocer mi valor y mis avances, aunque algo me cueste.", "w": [13]}, {"e": "👑", "t": "Dignidad", "d": "El valor que tiene cada persona. Todos merecemos respeto.", "w": [12]}, {"e": "🌱", "t": "Cuidar la vida", "d": "Cuidar a las personas, los animales, las plantas y los lugares donde jugamos.", "w": [10]}, {"e": "📈", "t": "Progreso", "d": "Cuánto mejoré al comparar mis resultados de antes y de ahora.", "w": [1, 13]}], "unidades": [{"color": "forma", "emoji": "📏", "nombre": "Condición física y hábitos saludables", "desc": "Medimos cómo está nuestro cuerpo al empezar y al terminar el período.", "sem": [1, 13]}, {"color": "cuerpo", "emoji": "🤸", "nombre": "Combinación de habilidades motrices básicas", "desc": "Combinamos desplazamientos, saltos, giros y equilibrios, con orientación y ritmo.", "sem": [2, 3, 4]}, {"color": "antano", "emoji": "🪢", "nombre": "Juegos tradicionales: recuperando los juegos de antaño", "desc": "Recuperamos los juegos de antaño: reglas, carreras, saltos, puntería y persecución.", "sem": [5, 6, 7, 8, 9]}, {"color": "gran", "emoji": "🎪", "nombre": "Juegos tradicionales y coordinación dinámica general", "desc": "Integramos todo: circuito, examen, juego inventado y festival.", "sem": [10, 11, 12]}], "indic": [{"comp": "Competencia motriz", "emoji": "🏃", "color": "forma", "items": [{"t": "Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "k": "Puedo cambiar cómo me muevo según el espacio, el tiempo y la fuerza, y combinar saltos, giros y equilibrios.", "w": "todas"}, {"t": "Comprende la relación entre la coordinación dinámica general y la ejecución de movimientos, y combina desplazamientos, saltos, giros, lanzamientos y recepciones en diferentes situaciones de juego.", "k": "Coordino mi cuerpo para correr, saltar, girar, lanzar y recibir en diferentes juegos.", "w": [2, 6, 7, 8]}]}, {"comp": "Competencia expresiva corporal", "emoji": "🥁", "color": "cuerpo", "items": [{"t": "Reconoce sensaciones antes, durante y después de la actividad y las comunica mediante lenguaje corporal y oral para orientar su participación.", "k": "Reconozco cómo me siento antes, durante y después de moverme y lo cuento con mi cuerpo y con palabras.", "w": [1, 10, 13]}, {"t": "Reconoce los juegos tradicionales como manifestaciones de expresión corporal y cultural, y participa en ellos utilizando diferentes formas de movimiento, ritmo y desplazamiento.", "k": "Disfruto los juegos de antaño y me muevo con ritmo.", "w": [4, 5, 7]}]}, {"comp": "Competencia axiológica corporal (saber ser)", "emoji": "🤝", "color": "antano", "items": [{"t": "Identifica acciones de autocuidado y ajusta el esfuerzo cuando las condiciones del reto lo requieren.", "k": "Cuido mi cuerpo y ajusto mi esfuerzo cuando el reto lo necesita.", "w": [1, 3, 10]}, {"t": "Comprende la importancia de las reglas y acuerdos en los juegos tradicionales, y participa respetando a sus compañeros, los roles establecidos y las normas de seguridad.", "k": "Respeto reglas, turnos y roles en los juegos y cuido a mis compañeros.", "w": [9, 11]}, {"t": "Participa con autonomía y disposición en los juegos tradicionales, respeta las reglas, los roles y los ritmos de sus compañeros, y cuida su integridad y la de los demás durante las actividades.", "k": "Participo con ganas, respeto los ritmos de mis compañeros y cuido a los demás.", "w": [12]}, {"t": "Reconoce sus propios avances y actúa con autonomía progresiva para cuidar la seguridad colectiva y respetar los ritmos de aprendizaje.", "k": "Reconozco mis avances y cuido la seguridad de todos.", "w": [13]}]}], "pregunta": "¿Cómo puedo combinar movimientos y regular mi esfuerzo para superar retos de manera segura?", "eje": "Corporeidad, percepción y motricidad", "componentes": ["Combinación de habilidades motrices básicas: desplazamientos, saltos, equilibrios y manipulación de implementos en secuencias simples.", "Ajuste y control corporal: adaptación de posturas y movimientos al utilizar implementos.", "Orientación espacial: trayectorias y cambios de dirección en recorridos y circuitos.", "Percepción rítmica: coordinación de movimientos siguiendo ritmos y variaciones de velocidad.", "Respiración y recuperación: reconocimiento de sensaciones corporales durante el esfuerzo y ajuste de pausas para recuperarse."], "indMotriz": "Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "distribucion": ["Semana 1: Test de aptitud física inicial y respiración (Estructura 2 + Estructura 1).", "Semanas 2 a 4: Combinación de habilidades, orientación espacial, ajuste corporal y percepción rítmica (Estructura 1).", "Semanas 5 a 9: Juegos tradicionales: reglas, carreras, saltos, coordinación visomanual y persecución (Estructura 2).", "Semana 10: Circuito integrador con respiración y recuperación (Estructura 1 + Estructura 2).", "Semanas 11 y 12: Creación de un juego tradicional y festival de juegos (Estructura 2).", "Semana 13: Test de aptitud física final y cierre del período (Estructura 2 + Estructura 1)."], "weeks": [{"n": 1, "emoji": "💪", "unit": "forma", "titulo": "¡Mido mi fuerza!", "sub": "Test de aptitud física (inicial)", "c1": ["Fuerza, flexibilidad y mi pulso", ["Aprendo a tomar mi pulso: ¡mi corazón late!", "Paso por 3 estaciones: salto lejos con los pies juntos, estiro mi tronco sentado y hago abdominales en 30 segundos.", "Después de cada estación cuento mi pulso y anoto cómo me sentí."]], "c2": ["Velocidad y respiración", ["Corro 20 metros lo más rápido que pueda.", "Corro 4 minutos seguidos alrededor del coliseo.", "Respiro profundo para recuperarme y veo cómo baja mi pulso.", "Anoto mis resultados en mi ficha."]], "antes": "", "evalua": "Cuenta tu esfuerzo y tu actitud, no quién gana. Este test es tu punto de partida.", "reto": "Cuenta tu pulso en reposo en la mañana y cuéntale a tu familia qué sentiste al correr.", "mats": ["Cinta métrica", "Cronómetro", "Colchonetas", "Conos", "Fichas de registro del test"], "clave": ["Pulso", "Los latidos de mi corazón. Los siento en la muñeca o en el cuello."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Reconoce sensaciones antes, durante y después de la actividad y las comunica mediante lenguaje corporal y oral para orientar su participación.", "Identifica acciones de autocuidado y ajusta el esfuerzo cuando las condiciones del reto lo requieren."], "s1": {"unidad": "Condición física y hábitos saludables", "topico": "Test de aptitud física (inicial). Fuerza, flexibilidad y reconocimiento del pulso.", "etapa2": ["Movilidad articular y calentamiento general.", "Presentación verbal de la pregunta del período: «¿Cómo puedo combinar movimientos y regular mi esfuerzo para superar retos de manera segura?» y de los temas de la unidad.", "Explicación de la toma del pulso (en el cuello o la muñeca): se toma en reposo y se registra.", "Pruebas por estaciones, en grupos de 6 estudiantes y por turnos: (1) salto de longitud sin impulso, (2) flexión de tronco sentado, (3) abdominales en 30 segundos.", "Al terminar cada estación se toma el pulso y se registra la sensación corporal (¿cómo me sentí?).", "Vuelta a la calma."], "previa": "", "recursos": ["Físico: coliseo", "Didáctico: cinta métrica, cronómetro, colchonetas, conos, fichas de registro del test."], "evaluativo": "Se evaluará la disposición y el esfuerzo en la ejecución de las pruebas. Los resultados del test son la referencia inicial del grupo; no se califican por el puntaje, sino por la participación."}, "s2": {"unidad": "Condición física y hábitos saludables", "topico": "Test de aptitud física (inicial). Velocidad, resistencia y respiración.", "etapa2": ["Movilidad articular y calentamiento general.", "Pruebas por estaciones y por turnos: (1) carrera de velocidad de 20 metros, (2) carrera continua de 4 minutos alrededor del coliseo.", "Toma del pulso antes y después de la carrera; los estudiantes comparan cómo respiraban en reposo y después del esfuerzo.", "Pausas de recuperación: respiración profunda (inhalar por la nariz, exhalar por la boca) hasta que el pulso baje.", "Registro de resultados en la ficha del test.", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: cronómetro, conos, fichas de registro del test."], "evaluativo": "Se evaluará la ejecución de las pruebas, el cuidado de sí mismo (pausas, hidratación) y el registro de sensaciones antes, durante y después del esfuerzo."}}, {"n": 2, "emoji": "🌀", "unit": "cuerpo", "titulo": "Me muevo de mil formas", "sub": "Desplazamientos, saltos y giros", "c1": ["Cambio mi movimiento", ["Camino, troto, galopo y me deslizo: lento, rápido, suave o fuerte.", "Descubro: ¿cómo cambia mi movimiento si cambio el espacio, el tiempo o el esfuerzo?", "Circuito: zigzag entre conos, saltos en aros, giros en la colchoneta y equilibrio en una línea."]], "c2": ["Creo mi circuito", ["Con mi grupo invento un circuito de 4 acciones: desplazarme, saltar, girar y equilibrarme.", "Cambiamos de circuito con otro grupo y lo hacemos con mucho control.", "Reto: hacerlo más rápido… ¡sin perder el control!"]], "antes": "", "evalua": "Cómo haces el circuito y cómo explicas qué cambió en tu movimiento.", "reto": "Inventa un circuito con cojines y cuerdas en casa y reta a tu familia.", "mats": ["Conos", "Aros", "Colchonetas", "Cuerdas", "Bancos bajos"], "clave": ["Esfuerzo", "La energía que uso al moverme. Puede ser suave o fuerte."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Comprende la relación entre la coordinación dinámica general y la ejecución de movimientos, y combina desplazamientos, saltos, giros, lanzamientos y recepciones en diferentes situaciones de juego."], "s1": {"unidad": "Combinación de habilidades motrices básicas", "topico": "Desplazamientos, saltos y giros: cómo cambian el espacio, el tiempo y el esfuerzo.", "etapa2": ["Movilidad articular y calentamiento general.", "Exploración libre de desplazamientos (caminar, trotar, galopar, deslizarse) cambiando el espacio (amplio o reducido), el tiempo (lento o rápido) y el esfuerzo (suave o fuerte).", "Pregunta al grupo: ¿cómo cambia mi movimiento cuando cambio el espacio, el tiempo o el esfuerzo?", "Circuito de 4 estaciones: zigzag entre conos, saltos en aros (pies juntos y a un pie), giros sobre la colchoneta (cuarto, media y vuelta completa) y equilibrio sobre una línea.", "Vuelta a la calma."], "previa": "", "recursos": ["Físico: coliseo", "Didáctico: conos, aros, colchonetas, cuerdas."], "evaluativo": "Se evaluará la ejecución del circuito y la explicación oral de cómo cambió su movimiento al variar el espacio, el tiempo y el esfuerzo."}, "s2": {"unidad": "Combinación de habilidades motrices básicas", "topico": "Circuitos con combinación de desplazamientos, saltos, giros y equilibrios.", "etapa2": ["Movilidad articular y calentamiento general.", "Cada grupo de 4 estudiantes diseña un circuito con 4 acciones (desplazamiento, salto, giro y equilibrio) y escoge el orden.", "Los grupos intercambian circuitos y los ejecutan con control, cuidando el espacio de los demás.", "Reto: repetir el circuito más rápido, pero sin perder el control del movimiento.", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: conos, aros, colchonetas, cuerdas, bancos bajos."], "evaluativo": "Se evaluará la ejecución práctica del circuito y el trabajo en equipo en su diseño."}}, {"n": 3, "emoji": "🧭", "unit": "cuerpo", "titulo": "Me oriento y me equilibro", "sub": "Trayectorias y equilibrio con objetos", "c1": ["Sigo trayectorias", ["Camino por rectas, curvas, zigzag y diagonales.", "Cambio de dirección cuando escucho el pito: adelante, atrás, izquierda, derecha.", "Recorro estaciones con una bolsita de arena en la cabeza o llevando un aro."]], "c2": ["Equilibrio con objetos", ["Camino sobre líneas y bancos bajos, primero solo y luego con un balón o una bolsita.", "Parejas espejo: mi compañero se mueve y yo lo copio.", "Circuito con obstáculos que mezcla ruta y equilibrio."]], "antes": "", "evalua": "Cómo cuidas tu postura y tu ruta al moverte con objetos. También te autoevalúas con caritas.", "reto": "Camina por una línea en casa con un libro en la cabeza sin que se caiga.", "mats": ["Conos", "Cintas", "Aros", "Bolsitas de arena", "Pito", "Bancos bajos", "Balones"], "clave": ["Equilibrio", "Mantener mi cuerpo estable sin caerme."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Identifica acciones de autocuidado y ajusta el esfuerzo cuando las condiciones del reto lo requieren."], "s1": {"unidad": "Combinación de habilidades motrices básicas", "topico": "Orientación espacial: trayectorias y cambios de dirección.", "etapa2": ["Movilidad articular y calentamiento general.", "Desplazamientos siguiendo trayectorias: recta, curva, zigzag y diagonal, marcadas con conos y cintas.", "Cambios de dirección con señal (pito o palmada): adelante, atrás, izquierda y derecha.", "Recorrido por estaciones: desplazarse con una bolsita de arena en la cabeza, conducir un aro y pasar por obstáculos, cuidando la postura.", "Vuelta a la calma."], "previa": "", "recursos": ["Físico: coliseo", "Didáctico: conos, cintas, aros, bolsitas de arena, pito."], "evaluativo": "Se evaluará la orientación en el espacio y el control de la postura al desplazarse con implementos."}, "s2": {"unidad": "Combinación de habilidades motrices básicas", "topico": "Ajuste y control corporal: equilibrio con implementos.", "etapa2": ["Movilidad articular y calentamiento general.", "Equilibrio estático y dinámico: caminar sobre líneas y bancos bajos, primero sin implemento y luego con balón o bolsita de arena.", "Parejas espejo: un estudiante propone un recorrido con su cuerpo y el compañero lo sigue; luego cambian de rol.", "Circuito con obstáculos que combina trayectoria y equilibrio con implementos.", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: conos, bancos bajos, balones, bolsitas de arena, aros."], "evaluativo": "Se evaluará la ejecución práctica y la autoevaluación con caritas (lo logro, lo estoy intentando, necesito ayuda)."}}, {"n": 4, "emoji": "🥁", "unit": "cuerpo", "titulo": "Muevo mi cuerpo al ritmo", "sub": "Ritmo y cambios de velocidad", "c1": ["Camino al ritmo", ["Camino, troto y salto al ritmo de palmas o de un pandero: lento y rápido.", "Juego «congelados al ritmo»: cuando para la música, me quedo en equilibrio.", "Cantamos una ronda tradicional, como «El puente está quebrado»."]], "c2": ["Mi secuencia rítmica", ["Con mi grupo creamos una secuencia de 8 tiempos: salto, giro, palmada y paso.", "La mostramos a los demás.", "La repetimos lenta, media y rápida sin perder el control."]], "antes": "", "evalua": "Cómo coordinas tu movimiento con el ritmo y cómo participas en la ronda.", "reto": "Enséñale a alguien de tu casa una ronda que sepas y bailen juntos.", "mats": ["Pandero o tambor", "Parlante", "Aros"], "clave": ["Ritmo", "El orden de los sonidos y los movimientos: rápido, lento o con pausas."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Reconoce los juegos tradicionales como manifestaciones de expresión corporal y cultural, y participa en ellos utilizando diferentes formas de movimiento, ritmo y desplazamiento."], "s1": {"unidad": "Combinación de habilidades motrices básicas", "topico": "Percepción rítmica: movimiento al ritmo y cambios de velocidad.", "etapa2": ["Movilidad articular y calentamiento general.", "Caminar, trotar y saltar al ritmo de palmas o de un pandero, pasando de lento a rápido y de rápido a lento.", "Juego «congelados al ritmo»: al parar la música, el estudiante se queda en equilibrio.", "Ronda tradicional sencilla (por ejemplo «El puente está quebrado»), reconociendo el ritmo y los desplazamientos.", "Vuelta a la calma."], "previa": "", "recursos": ["Físico: coliseo", "Didáctico: pandero o tambor, parlante, aros."], "evaluativo": "Se evaluará la coordinación del movimiento con el ritmo y la participación en la ronda."}, "s2": {"unidad": "Combinación de habilidades motrices básicas", "topico": "Secuencias rítmicas con saltos, giros y desplazamientos.", "etapa2": ["Movilidad articular y calentamiento general.", "En grupos de 4 estudiantes crean una secuencia de 8 tiempos (salto, giro, palmada y paso) y la repiten al ritmo del pandero.", "Presentación de las secuencias al resto del grupo.", "Variación de la velocidad (lenta, media, rápida) manteniendo el control del movimiento.", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: pandero o tambor, parlante."], "evaluativo": "Se evaluará la ejecución de la secuencia con ritmo y la comunicación con el grupo al crearla."}}, {"n": 5, "emoji": "🔢", "unit": "antano", "titulo": "¿A qué jugaban mis abuelos?", "sub": "Golosa y ponchados", "c1": ["La golosa (rayuela)", ["Contamos qué juegos nos contaron en casa y hacemos la lista en el tablero.", "Aprendemos las reglas y los roles de la golosa.", "Salto a un pie y a dos pies por las casillas y lanzo mi ficha."]], "c2": ["Ponchados", ["Primero acordamos reglas de seguridad: lanzar por debajo de la cintura y nunca a la cara.", "Jugamos ponchados con balón de espuma: lanzadores, esquivadores y «reviven».", "Pensamos: ¿qué reglas hacen que un juego sea seguro y justo?"]], "antes": "Pregunta a tus papás o abuelos a qué jugaban de niños. Trae el nombre de un juego y una de sus reglas.", "evalua": "Si entiendes y cumples reglas y roles, cómo saltas y cómo respetas los turnos.", "reto": "Juega golosa en casa con tiza y enseña la regla que te contó tu familia.", "mats": ["Tiza o cinta de enmascarar", "Fichas o bolsitas de arena", "Balones de espuma", "Conos para marcar la cancha"], "clave": ["Regla", "Un acuerdo que hace que el juego sea justo y seguro para todos."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Reconoce los juegos tradicionales como manifestaciones de expresión corporal y cultural, y participa en ellos utilizando diferentes formas de movimiento, ritmo y desplazamiento."], "s1": {"unidad": "Juegos tradicionales: recuperando los juegos de antaño", "topico": "Los juegos de antaño: reglas, acuerdos y roles. Golosa (rayuela).", "etapa2": ["Movilidad articular y calentamiento general.", "Socialización de la consulta en casa: los estudiantes cuentan a qué jugaban sus papás y abuelos; se hace una lista de juegos en el tablero.", "Explicación de las reglas y los roles del juego.", "Golosa (rayuela): saltos a un pie y a dos pies por las casillas, equilibrio al agacharse a recoger la ficha y lanzamiento de la ficha a la casilla.", "Los grupos rotan por varias golosas dibujadas en el piso.", "Vuelta a la calma."], "previa": "Consulta en casa: preguntar a sus papás o abuelos a qué jugaban cuando eran niños, y traer el nombre de un juego y una de sus reglas.", "recursos": ["Físico: coliseo", "Didáctico: tiza o cinta de enmascarar, fichas o bolsitas de arena."], "evaluativo": "Se evaluará la comprensión de las reglas, la ejecución de los saltos y la participación respetando turnos y roles."}, "s2": {"unidad": "Juegos tradicionales: recuperando los juegos de antaño", "topico": "Ponchados (quemados): lanzar, esquivar y cumplir acuerdos de seguridad.", "etapa2": ["Movilidad articular y calentamiento general.", "Acuerdos de seguridad antes de jugar: lanzar por debajo de la cintura, no lanzar a la cara, respetar al compañero.", "Ponchados con balón de espuma: roles de lanzadores y esquivadores, y regla para «revivir» a los compañeros.", "Cambios de dirección y velocidad al esquivar.", "Pregunta de cierre: ¿qué reglas necesitamos para que el juego sea seguro y justo?", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: balones de espuma, conos para marcar la cancha."], "evaluativo": "Se evaluará el cumplimiento de las reglas, el respeto por los compañeros y la participación activa."}}, {"n": 6, "emoji": "🥔", "unit": "antano", "titulo": "¡A correr como antes!", "sub": "Costales, tres pies y cuchara", "c1": ["Carrera de costales", ["Carrera de costales en línea recta.", "Relevos de costales en equipo: salto conos y cambio de dirección.", "Pienso: ¿cómo cambia mi equilibrio dentro del costal?"]], "c2": ["Tres pies y cuchara", ["Carrera de tres pies: con mi pareja unidos por una cinta suave, ¡debemos acordar el paso!", "Carrera con una pelotica en la cuchara: equilibrio y control.", "Relevos combinando las dos carreras."]], "antes": "", "evalua": "Tu coordinación, el trabajo en equipo y cómo respetas turnos y normas de seguridad.", "reto": "Haz la carrera de la cuchara con una pelota pequeña por el patio, sin que se caiga.", "mats": ["Costales", "Conos", "Aros", "Cintas suaves o telas", "Cucharas", "Pelotas pequeñas"], "clave": ["Coordinación", "Mover varias partes del cuerpo juntas y a tiempo."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Comprende la relación entre la coordinación dinámica general y la ejecución de movimientos, y combina desplazamientos, saltos, giros, lanzamientos y recepciones en diferentes situaciones de juego."], "s1": {"unidad": "Juegos tradicionales: recuperando los juegos de antaño", "topico": "Carreras y desplazamientos de antaño: carrera de costales y relevos.", "etapa2": ["Movilidad articular y calentamiento general.", "Carrera de costales en línea recta, de forma individual.", "Relevos de costales por equipos, superando conos y cambiando de dirección.", "Pregunta al grupo: ¿cómo cambia mi forma de saltar y de equilibrarme cuando estoy dentro del costal?", "Vuelta a la calma."], "previa": "", "recursos": ["Físico: coliseo", "Didáctico: costales, conos, aros."], "evaluativo": "Se evaluará la coordinación en la carrera, el respeto por los turnos y el trabajo en equipo."}, "s2": {"unidad": "Juegos tradicionales: recuperando los juegos de antaño", "topico": "Carrera de tres pies y carrera del huevo y la cuchara.", "etapa2": ["Movilidad articular y calentamiento general.", "Carrera de tres pies: parejas con las piernas unidas por una cinta suave; deben acordar el ritmo del paso.", "Carrera con una pelota pequeña sobre una cuchara: equilibrio y control del cuerpo al desplazarse.", "Relevos por equipos combinando las dos carreras.", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: cintas suaves o telas, cucharas, pelotas pequeñas, conos."], "evaluativo": "Se evaluará la coordinación con el compañero, el control del equilibrio y el respeto por las normas de seguridad."}}, {"n": 7, "emoji": "🪢", "unit": "antano", "titulo": "Salto con ritmo", "sub": "Cuerda y elástico", "c1": ["Saltar la cuerda", ["Cuerda individual: pies juntos, alternos y a un pie.", "Cuerda larga de a tres: dos la giran y uno salta (entrar, saltar y salir).", "Saltamos con coplas o contando."]], "c2": ["El elástico", ["Aprendemos el juego del elástico (el caucho).", "Salto secuencias sobre y entre el elástico, subiendo de nivel: tobillos, pantorrillas y rodillas.", "Rotamos: sostener, saltar y observar."]], "antes": "", "evalua": "Tus saltos con ritmo y coordinación, y tu autoevaluación y coevaluación.", "reto": "Salta cuerda durante 1 minuto y cuenta cuántos saltos seguidos haces.", "mats": ["Cuerdas individuales y cuerdas largas", "Elásticos largos (caucho de unos 3 metros)", "Parlante"], "clave": ["Resistencia", "Poder seguir moviéndome durante más tiempo sin cansarme tan rápido."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Comprende la relación entre la coordinación dinámica general y la ejecución de movimientos, y combina desplazamientos, saltos, giros, lanzamientos y recepciones en diferentes situaciones de juego.", "Reconoce los juegos tradicionales como manifestaciones de expresión corporal y cultural, y participa en ellos utilizando diferentes formas de movimiento, ritmo y desplazamiento."], "s1": {"unidad": "Juegos tradicionales: recuperando los juegos de antaño", "topico": "Saltar la cuerda: cuerda individual y cuerda larga.", "etapa2": ["Movilidad articular y calentamiento general.", "Cuerda individual: saltos con los pies juntos, alternos y a un pie, manteniendo el ritmo.", "Cuerda larga en grupos de 3 estudiantes (dos la giran y uno salta): entrar, saltar y salir sin detener la cuerda.", "Saltos acompañados de coplas o conteos para marcar el ritmo.", "Vuelta a la calma."], "previa": "", "recursos": ["Físico: coliseo", "Didáctico: cuerdas individuales y cuerdas largas."], "evaluativo": "Se evaluará la ejecución de los saltos con ritmo y coordinación."}, "s2": {"unidad": "Juegos tradicionales: recuperando los juegos de antaño", "topico": "El elástico (juego del caucho): saltos, equilibrio y ritmo.", "etapa2": ["Movilidad articular y calentamiento general.", "Explicación del juego del elástico: dos estudiantes sostienen el caucho a la altura de los tobillos y los demás saltan secuencias.", "Secuencias de saltos sobre y entre el elástico, subiendo el nivel (tobillos, pantorrillas, rodillas) según la capacidad de cada estudiante.", "Rotación de roles: quien sostiene, quien salta y quien observa.", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: elásticos largos (caucho de unos 3 metros), parlante."], "evaluativo": "Se evaluará la ejecución práctica de los saltos, la autoevaluación y la coevaluación sencilla entre compañeros."}}, {"n": 8, "emoji": "🎯", "unit": "antano", "titulo": "Puntería y concentración", "sub": "Balero, yoyo, tejo y rana", "c1": ["Ojos y manos coordinados", ["Estaciones con balero, yoyo y lanzamiento de bolas a un círculo.", "Descubro cómo coordino mis ojos y mis manos."]], "c2": ["Tejo y rana", ["Tejo adaptado: lanzo bolsitas de arena a un aro o cono desde distintas distancias.", "Juego de la rana: lanzo fichas a una caja con huecos de distintos puntajes.", "Competimos por equipos respetando los turnos."]], "antes": "", "evalua": "Tu puntería, tu concentración, el respeto de los turnos y la coevaluación en equipo.", "reto": "Haz tu propia «rana» con una caja y lanza fichas o tapas.", "mats": ["Baleros", "Yoyos", "Bolas o pelotas pequeñas", "Aros", "Bolsitas de arena", "Conos", "Caja de cartón con huecos", "Fichas"], "clave": ["Puntería", "Lanzar con precisión hacia un objetivo. Pide concentración."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Comprende la relación entre la coordinación dinámica general y la ejecución de movimientos, y combina desplazamientos, saltos, giros, lanzamientos y recepciones en diferentes situaciones de juego."], "s1": {"unidad": "Juegos tradicionales: recuperando los juegos de antaño", "topico": "Coordinación visomanual: balero, yoyo y bolas.", "etapa2": ["Movilidad articular y calentamiento general.", "Presentación de los juegos de antaño que requieren puntería y concentración.", "Estaciones con rotación: balero (atrapar la bola en el vaso), yoyo (subir y bajar) y lanzamiento de bolas a un círculo.", "Reflexión: ¿en qué se parecen estos juegos? ¿qué necesito coordinar entre mis ojos y mis manos?", "Vuelta a la calma."], "previa": "", "recursos": ["Físico: coliseo", "Didáctico: baleros, yoyos, bolas o pelotas pequeñas, aros."], "evaluativo": "Se evaluará la concentración y la precisión en la coordinación ojo-mano durante las estaciones."}, "s2": {"unidad": "Juegos tradicionales: recuperando los juegos de antaño", "topico": "Tejo adaptado y juego de la rana: lanzamiento a blancos.", "etapa2": ["Movilidad articular y calentamiento general.", "Tejo adaptado con bolsitas de arena: lanzar a un aro o cono desde diferentes distancias.", "Juego de la rana: lanzar fichas a una caja de cartón con huecos, cada hueco con un puntaje.", "Competencia por equipos con puntaje acumulado; se respetan los turnos y la zona de lanzamiento.", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: bolsitas de arena, aros, conos, caja de cartón con huecos, fichas."], "evaluativo": "Se evaluará la precisión del lanzamiento, el respeto de turnos y la coevaluación en equipo."}}, {"n": 9, "emoji": "🏃", "unit": "antano", "titulo": "El pañuelo y la lleva", "sub": "Persecución, reglas e inclusión", "c1": ["El pañuelo", ["Jugamos pañuelo: cada uno tiene un número; cuando lo llaman, corre por el pañuelo y regresa sin que lo toquen.", "Acordamos cómo evitar choques y discusiones."]], "c2": ["La lleva y gato y ratón", ["La lleva con variantes: congelados, de pareja y con rescate. Gato y ratón en ronda.", "Cambiamos de rol e inventamos variantes para que todos podamos participar.", "Hablamos: ¿qué hacemos cuando alguien no está de acuerdo con una regla?"]], "antes": "", "evalua": "Cumplir reglas y roles, el respeto por tus compañeros y las normas de seguridad.", "reto": "Enseña la lleva con una variante nueva a tus hermanos o vecinos.", "mats": ["Pañuelos o cintas", "Conos", "Pito", "Cintas o petos de colores"], "clave": ["Estrategia", "Un plan para atrapar, esquivar o ganar jugando limpio."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Comprende la importancia de las reglas y acuerdos en los juegos tradicionales, y participa respetando a sus compañeros, los roles establecidos y las normas de seguridad."], "s1": {"unidad": "Juegos tradicionales: recuperando los juegos de antaño", "topico": "Juegos de persecución y estrategia: el pañuelo.", "etapa2": ["Movilidad articular y calentamiento general.", "Explicación del juego del pañuelo: dos equipos, cada estudiante con un número; al escuchar su número corre a tomar el pañuelo y volver sin ser tocado.", "Reacción, velocidad y cambios de dirección.", "Acuerdos del grupo: ¿cómo evitamos choques y discusiones?", "Vuelta a la calma."], "previa": "", "recursos": ["Físico: coliseo", "Didáctico: pañuelos o cintas, conos, pito."], "evaluativo": "Se evaluará el cumplimiento de las reglas y el respeto por los compañeros."}, "s2": {"unidad": "Juegos tradicionales: recuperando los juegos de antaño", "topico": "La lleva y gato y ratón: roles, reglas e inclusión.", "etapa2": ["Movilidad articular y calentamiento general.", "La lleva con variantes (congelados, de pareja, con rescate) y gato y ratón en ronda.", "Cambio de roles y creación de variantes para que todos puedan participar (por ejemplo, ajustar la distancia o la velocidad).", "Diálogo de cierre: ¿qué hicimos cuando alguien no estuvo de acuerdo con una regla?", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: conos, cintas o petos de colores."], "evaluativo": "Se evaluará el cumplimiento de reglas y roles y las normas de seguridad (autoevaluación y coevaluación)."}}, {"n": 10, "emoji": "🏆", "unit": "gran", "titulo": "¡Gran examen jugado!", "sub": "Demuestra todo lo que aprendiste en el período", "c1": ["Examen jugado en la plataforma", ["Responde el juego de 15 retos aquí mismo: 10 sobre lo que aprendimos en las semanas 1 a 9 y 5 sobre responsabilidad, autoestima, amistad, dignidad y cuidado de la vida.", "Cada respuesta correcta te da una estrella ⭐. Si fallas, ¡aprendes la respuesta!", "Intenta superar tu mejor puntaje."]], "c2": ["Gran circuito de antaño", ["Recorrido con costal, golosa, cuerda, elástico, tejo y esquive.", "Cada dos estaciones: pausa, tomo mi pulso y respiro profundo.", "Anoto cómo me sentí y cómo regulé mi esfuerzo."]], "antes": "Repasa los juegos y lo que aprendiste en las semanas 1 a 9 antes del examen.", "evalua": "Cuántas estrellas logras en el examen jugado, cómo ejecutas el circuito y cómo controlas tu esfuerzo.", "reto": "Enséñale a tu familia 3 cosas que aprendiste este período.", "mats": ["Costales", "Tiza o cinta", "Cuerdas", "Elástico", "Bolsitas de arena", "Aros", "Balones de espuma", "Fichas de registro"], "clave": ["Autocuidado", "Lo que hago para cuidar mi cuerpo: pausas, agua y respirar profundo."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Reconoce sensaciones antes, durante y después de la actividad y las comunica mediante lenguaje corporal y oral para orientar su participación.", "Identifica acciones de autocuidado y ajusta el esfuerzo cuando las condiciones del reto lo requieren."], "s1": {"unidad": "Juegos tradicionales y coordinación dinámica general", "topico": "Evaluación del período: examen jugado", "etapa2": ["Los estudiantes resuelven en la plataforma el examen jugado de 15 retos (opción múltiple y verdadero/falso): 10 sobre lo visto en las semanas 1 a 9 y 5 sobre responsabilidad, autoestima, amistad, dignidad y cuidado de la vida (Project for Change), y escriben una respuesta a la pregunta integradora.", "Retroalimentación inmediata por pregunta; el estudiante puede reintentar para superar su puntaje.", "Socialización de aprendizajes y dudas."], "previa": "", "recursos": ["Físico: coliseo", "Didáctico: costales, tiza o cinta, cuerdas, elástico, bolsitas de arena, aros, balones de espuma."], "evaluativo": "Examen gamificado en la plataforma (15 retos: 10 de saberes de las semanas 1-9 y 5 articulados a la pregunta integradora de Project for Change) más respuesta escrita: se evalúa la apropiación de los saberes del período."}, "s2": {"unidad": "Juegos tradicionales y coordinación dinámica general", "topico": "Circuito integrador con mayor reto y registro de sensaciones.", "etapa2": ["Movilidad articular y calentamiento general.", "Segundo circuito, con más repeticiones y estaciones en diferente orden.", "Registro en la ficha: cómo me sentí antes, durante y después del esfuerzo (carita, respiración, pulso).", "Conversación: ¿cómo regulé mi esfuerzo para terminar el reto de manera segura?", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: los mismos materiales del circuito, fichas de registro."], "evaluativo": "Se evaluará la ejecución práctica y el registro de sensaciones y autocuidado."}}, {"n": 11, "emoji": "🧠", "unit": "gran", "titulo": "¡Inventamos un juego!", "sub": "Reglas, roles y acuerdos", "c1": ["Diseñamos", ["Con mi grupo (5 o 6) escogemos un juego de antaño o inventamos uno nuevo.", "Escribimos o dibujamos mínimo 3 reglas, los roles y las normas de seguridad.", "Lo ensayamos."]], "c2": ["Probamos y ajustamos", ["Enseñamos nuestro juego a otro grupo y jugamos juntos.", "Mejoramos una regla o un rol para que todos participen.", "Coevaluación: ¿fue seguro, divertido y justo?"]], "antes": "Practica en casa un juego tradicional para proponerlo a tu grupo.", "evalua": "Las reglas, roles y normas de seguridad que propones, y cómo dialogas para llegar a acuerdos.", "reto": "Cuéntale tu juego a tu familia y pídeles ideas para mejorarlo.", "mats": ["Hojas", "Colores", "Tablero", "Fichas de coevaluación"], "clave": ["Creatividad", "Inventar algo nuevo y mejorarlo entre todos."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Comprende la importancia de las reglas y acuerdos en los juegos tradicionales, y participa respetando a sus compañeros, los roles establecidos y las normas de seguridad."], "s1": {"unidad": "Juegos tradicionales y coordinación dinámica general", "topico": "Reglas, acuerdos y roles: ajustamos y creamos un juego tradicional (diseño).", "etapa2": ["Movilidad articular y calentamiento general.", "En grupos de 5 o 6 estudiantes escogen un juego tradicional visto o inventan un «juego de antaño nuevo».", "Escriben o dibujan las reglas (mínimo tres), los roles y las normas de seguridad.", "Cada grupo ensaya su juego con sus propios integrantes.", "Vuelta a la calma."], "previa": "Practicar en casa un juego tradicional para proponerlo al grupo.", "recursos": ["Físico: coliseo", "Didáctico: hojas, colores, tablero, implementos deportivos."], "evaluativo": "Se evaluará la propuesta de reglas, roles y normas de seguridad y el diálogo para llegar a acuerdos."}, "s2": {"unidad": "Juegos tradicionales y coordinación dinámica general", "topico": "Probamos y ajustamos el juego con otro grupo.", "etapa2": ["Movilidad articular y calentamiento general.", "Cada grupo enseña su juego a otro grupo y lo juega con él.", "Ajustes: con base en lo que ocurrió, cada grupo mejora una regla o un rol para que todos participen.", "Coevaluación: ¿el juego fue seguro, divertido y justo?", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: implementos deportivos de cada juego, fichas de coevaluación."], "evaluativo": "Se evaluará la ejecución del juego, el diálogo y la coevaluación entre grupos."}}, {"n": 12, "emoji": "🎉", "unit": "gran", "titulo": "¡Festival de juegos!", "sub": "Pasaporte de juegos tradicionales", "c1": ["Preparamos el festival", ["Cada grupo prepara su estación: materiales, reglas y turnos, y escoge un guía.", "Ensayamos la rotación y recibimos el pasaporte de juegos tradicionales."]], "c2": ["¡Gran festival!", ["Rotamos por las estaciones: jugamos y enseñamos juegos de antaño.", "Cada estación sella nuestro pasaporte.", "Cerramos con una ronda tradicional de todo el grupo."]], "antes": "Repasa en casa las reglas del juego que le toca a tu grupo.", "evalua": "Tu participación, las reglas y roles, tu autoevaluación y la coevaluación.", "reto": "Cuéntale a tu familia cuál fue tu juego favorito del festival.", "mats": ["Pasaportes de juegos", "Sellos o marcadores"], "clave": ["Tradición", "Lo que pasa de generación en generación, como los juegos de antaño."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Participa con autonomía y disposición en los juegos tradicionales, respeta las reglas, los roles y los ritmos de sus compañeros, y cuida su integridad y la de los demás durante las actividades."], "s1": {"unidad": "Juegos tradicionales y coordinación dinámica general", "topico": "Festival de juegos tradicionales (preparación).", "etapa2": ["Movilidad articular y calentamiento general.", "Organización del festival: cada grupo prepara su estación (materiales, reglas y turnos) y asigna a un guía.", "Ensayo de la rotación por estaciones y entrega del «pasaporte de juegos tradicionales» a cada estudiante.", "Vuelta a la calma."], "previa": "Repasar en casa las reglas del juego que le corresponde a su grupo.", "recursos": ["Físico: coliseo", "Didáctico: materiales de cada estación, pasaportes de juegos, sellos o marcadores."], "evaluativo": "Se evaluará la organización del grupo y la participación responsable."}, "s2": {"unidad": "Juegos tradicionales y coordinación dinámica general", "topico": "Festival de juegos tradicionales (realización).", "etapa2": ["Movilidad articular y calentamiento general.", "Rotación por las estaciones del festival: los estudiantes juegan y enseñan los juegos de antaño; cada estación sella el pasaporte.", "Se respetan las reglas, los roles y las normas de seguridad en cada estación.", "Cierre con una ronda tradicional de todo el grupo.", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: materiales de cada estación, pasaportes de juegos, sellos o marcadores."], "evaluativo": "Se evaluará la participación, el cumplimiento de reglas y roles, la autoevaluación y la coevaluación."}}, {"n": 13, "emoji": "🏅", "unit": "forma", "titulo": "¡Mido cuánto mejoré!", "sub": "Test de aptitud física (final) y cierre", "c1": ["Repito el test", ["Repito el salto de longitud, la flexión de tronco y los abdominales en 30 segundos.", "Tomo mi pulso y anoto mis sensaciones.", "Comparo con mi ficha de la semana 1: ¿en qué mejoré?"]], "c2": ["Velocidad, recuperación y cierre", ["Repito la carrera de 20 metros y la de 4 minutos.", "Veo en cuánto tiempo baja mi pulso y cómo me ayudan las pausas y el agua.", "Hábitos: aseo después de la clase, hidratación y descanso.", "Respondo la pregunta del período y hago mi autoevaluación."]], "antes": "", "evalua": "Tu progreso personal (no te comparas con otros), tu registro y tu autoevaluación.", "reto": "Cuéntale a tu familia cómo mejoraste y qué hábito saludable vas a seguir.", "mats": ["Cinta métrica", "Cronómetro", "Colchonetas", "Fichas del test inicial y final", "Conos", "Fichas del test", "Hoja de autoevaluación"], "clave": ["Progreso", "Cuánto mejoré al comparar mis resultados de antes y de ahora."], "inds": ["Explora cómo el espacio, el tiempo y el esfuerzo transforman una acción motriz y combina desplazamientos, saltos, giros y equilibrios en circuitos variados.", "Reconoce sensaciones antes, durante y después de la actividad y las comunica mediante lenguaje corporal y oral para orientar su participación.", "Reconoce sus propios avances y actúa con autonomía progresiva para cuidar la seguridad colectiva y respetar los ritmos de aprendizaje."], "s1": {"unidad": "Condición física y hábitos saludables", "topico": "Test de aptitud física (final). Fuerza, flexibilidad y comparación con el inicial.", "etapa2": ["Movilidad articular y calentamiento general.", "Repetición de las pruebas de la semana 1: salto de longitud sin impulso, flexión de tronco sentado y abdominales en 30 segundos.", "Toma del pulso y registro de sensaciones, como en el test inicial.", "Comparación personal con la ficha inicial: ¿en qué mejoré?", "Vuelta a la calma."], "previa": "", "recursos": ["Físico: coliseo", "Didáctico: cinta métrica, cronómetro, colchonetas, fichas del test inicial y final."], "evaluativo": "Se evaluará el esfuerzo y la comparación del progreso individual con el test inicial (no se compara con los compañeros)."}, "s2": {"unidad": "Condición física y hábitos saludables", "topico": "Test de aptitud física (final). Velocidad, resistencia, recuperación y cierre del período.", "etapa2": ["Movilidad articular y calentamiento general.", "Repetición de las pruebas de velocidad (20 metros) y de resistencia (carrera continua de 4 minutos).", "Respiración y recuperación: reconocer en cuánto tiempo baja el pulso y cómo ayudan las pausas y la hidratación.", "Hábitos saludables: aseo personal después de la clase, hidratación y descanso.", "Cierre del período: cada estudiante responde la pregunta «¿Cómo puedo combinar movimientos y regular mi esfuerzo para superar retos de manera segura?» y hace su autoevaluación guiada.", "Vuelta a la calma."], "previa": "Retomar, a través de una breve síntesis, los contenidos aprendidos en la clase anterior.", "recursos": ["Físico: coliseo", "Didáctico: cronómetro, conos, fichas del test, hoja de autoevaluación."], "evaluativo": "Se evaluará el progreso individual, el registro de datos, la autoevaluación guiada y los hábitos de cuidado personal."}}], "quiz": [{"t": "mc", "q": "¿Dónde puedo sentir el pulso, o sea, los latidos de mi corazón?", "o": ["En la muñeca o el cuello", "En la rodilla", "En el codo"], "a": 0, "e": "¡Eso! Ahí puedes sentir cada latido con los dedos.", "tag": "Parte 1 · Lo que aprendí"}, {"t": "mc", "q": "Corrí mucho y mi corazón late rapidísimo. ¿Qué hago para recuperarme?", "o": ["Sigo corriendo sin parar", "Hago una pausa y respiro profundo", "Me tiro al piso sin moverme todo el día"], "a": 1, "e": "Una pausa con respiración profunda ayuda a regular el esfuerzo.", "tag": "Parte 1 · Lo que aprendí"}, {"t": "mc", "q": "¿Cuál de estas NO es una forma de desplazarme?", "o": ["Saltar", "Correr", "Quedarme quieto como una estatua"], "a": 2, "e": "Desplazarse es moverse de un lugar a otro.", "tag": "Parte 1 · Lo que aprendí"}, {"t": "mc", "q": "Para no caerme caminando sobre un banco bajo, me ayuda…", "o": ["Mirar al frente y abrir los brazos", "Cerrar los ojos", "Correr muy rápido"], "a": 0, "e": "Los brazos abiertos y la mirada al frente dan equilibrio.", "tag": "Parte 1 · Lo que aprendí"}, {"t": "vf", "q": "En una ronda, movemos el cuerpo siguiendo el ritmo de la música y la canción.", "a": true, "e": "¡Verdadero! El ritmo nos guía.", "tag": "Parte 1 · Lo que aprendí"}, {"t": "mc", "q": "En la golosa, cuando la casilla está sola, ¿cómo salto?", "o": ["Con un solo pie", "Con los dos pies al tiempo", "Gateando"], "a": 0, "e": "Casilla sola = un pie; casillas dobles = dos pies.", "tag": "Parte 1 · Lo que aprendí"}, {"t": "vf", "q": "En ponchados, es válido lanzar el balón a la cara de mi compañero.", "a": false, "e": "¡Falso! Se lanza suave y por debajo de la cintura, cuidando a los demás.", "tag": "Parte 1 · Lo que aprendí"}, {"t": "mc", "q": "En la carrera de costales, para no caerme debo…", "o": ["Dar saltos pequeños y bien equilibrados", "Dar saltos gigantes sin mirar", "Soltar el costal"], "a": 0, "e": "Saltos pequeños y controlados te mantienen firme.", "tag": "Parte 1 · Lo que aprendí"}, {"t": "mc", "q": "En la carrera de tres pies, ¿qué es lo más importante?", "o": ["Ir más rápido que mi pareja", "Ponernos de acuerdo y avanzar al mismo tiempo", "Cada uno por su lado"], "a": 1, "e": "El trabajo en equipo y la coordinación hacen ganar.", "tag": "Parte 1 · Lo que aprendí"}, {"t": "vf", "q": "En el juego del pañuelo, cuando dicen mi número corro por el pañuelo y regreso a mi puesto.", "a": true, "e": "¡Verdadero! Atención al número y velocidad.", "tag": "Parte 1 · Lo que aprendí"}, {"t": "mc", "tag": "Parte 2 · Pienso y siento", "q": "Responsabilidad: en un juego veo que un compañero se cae y se queja. ¿Qué hago?", "o": ["Sigo jugando, no es mi problema", "Lo ayudo y aviso a mi profe", "Me río para animarlo"], "a": 1, "e": "Ser responsable es cuidar de los demás y pedir ayuda a un adulto."}, {"t": "mc", "tag": "Parte 2 · Pienso y siento", "q": "Autoestima: hoy no logré un reto que me costó mucho. ¿Qué pienso para valorarme?", "o": ["«Soy malo, no sirvo para esto»", "«Lo intenté, aprendí algo y puedo practicar más»", "«Mejor no vuelvo a intentarlo»"], "a": 1, "e": "Reconocer tu esfuerzo y tus avances es valorarte a ti mismo."}, {"t": "vf", "tag": "Parte 2 · Pienso y siento", "q": "Todos merecemos respeto en el juego, juguemos mejor o peor que los demás.", "a": true, "e": "¡Verdadero! La dignidad de cada persona vale igual, sin importar el puntaje."}, {"t": "mc", "tag": "Parte 2 · Pienso y siento", "q": "Amistad: un compañero siempre queda de último en las carreras. ¿Cómo lo trato?", "o": ["Lo animo y lo invito a jugar con mi equipo", "Lo dejo por fuera para ganar", "Me burlo un poquito"], "a": 0, "e": "Los buenos amigos animan, incluyen y cuidan a los demás."}, {"t": "mc", "tag": "Parte 2 · Pienso y siento", "q": "Cuidar la vida en todas sus formas: cuando juego afuera, ¿qué hago?", "o": ["Cuido las plantas, no maltrato a los animales y dejo limpio el lugar", "Arranco las plantas para usarlas de juguete", "Dejo la basura donde jugué"], "a": 0, "e": "Cuidar la vida incluye a las personas, los animales, las plantas y el lugar donde jugamos."}]}</script>
+<script>
+(function(){
+var D = JSON.parse(document.getElementById('data').textContent);
+var W = D.weeks, KEY='ef3-p1-sellos';
+var UNITS={forma:'Mi cuerpo en forma',cuerpo:'Mi cuerpo en acción',antano:'Juegos de antaño',gran:'Gran circuito y festival'};
+var done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){done={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+function $(s,r){return (r||document).querySelector(s)}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+$('#pregunta').textContent=D.pregunta;
+
+/* mapa */
+var path=$('#path');
+W.forEach(function(w){
+  var li=el('li','st u-'+w.unit);li.id='st'+w.n;
+  var b=el('button','stbtn',
+   '<span class="n">'+w.n+'</span><span class="done" aria-hidden="true">✓</span><span class="em" aria-hidden="true">'+w.emoji+'</span><h3>'+esc(w.titulo)+'</h3><p>'+esc(w.sub)+'</p><span class="band"></span>');
+  b.setAttribute('aria-label','Semana '+w.n+': '+w.titulo);
+  b.addEventListener('click',function(){openWeek(w.n,true)});
+  li.appendChild(b);path.appendChild(li);
+});
+/* sellos */
+var stamps=$('#stamps');
+W.forEach(function(w){var s=el('div','stamp u-'+w.unit,'<span><b>'+w.emoji+'</b>Sem. '+w.n+'</span>');s.id='sp'+w.n;stamps.appendChild(s)});
+
+function refresh(){
+  var c=0;W.forEach(function(w){var on=!!done[w.n];if(on)c++;
+    $('#st'+w.n).classList.toggle('ok',on);$('#sp'+w.n).classList.toggle('on',on)});
+  $('#progTxt').textContent=c+' de 13 semanas';
+  $('#bar span').style.width=(c/13*100)+'%';$('#bar').setAttribute('aria-valuenow',c);
+  var m=$('#msg');
+  m.textContent=c===0?'':c<5?'¡Buen comienzo! Sigue sumando sellos.':c<9?'¡Vas muy bien, sigue así!':c<13?'¡Casi lo logras, ya falta poquito!':'🎉 ¡Completaste todo el pasaporte! ¡Eres un campeón de los juegos de antaño!';
+}
+refresh();
+
+/* glosario */
+function drawGl(){var q=($('#gfind').value||'').toLowerCase().trim(),n=0;
+ $('#gl').innerHTML=D.glos.filter(function(g){return !q||(g.t+' '+g.d).toLowerCase().indexOf(q)>-1}).map(function(g){n++;
+  return '<div class="gt"><div class="t">'+g.e+' '+esc(g.t)+'</div><p>'+esc(g.d)+'</p><span class="wk">'+(g.w.length>1?'Semanas ':'Semana ')+g.w.join(', ')+'</span></div>'}).join('');
+ $('#gnone').style.display=n?'none':'block'}
+$('#gcount').textContent=D.glos.length+' palabras';drawGl();$('#gfind').oninput=drawGl;
+/* unidades */
+function rango(a){var r=[],i=0;while(i<a.length){var j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;r.push(j>i?a[i]+' a '+a[j]:''+a[i]);i=j+1}return r.join(' y ')}
+$('#uni').innerHTML=D.unidades.map(function(u,i){return '<details class="unc u-'+u.color+'"><summary><span class="nm">'+(i+1)+'</span><h3>'+u.emoji+' '+esc(u.nombre)+'</h3><span class="rngs">'+(u.sem.length>1?'Sem. ':'Sem. ')+rango(u.sem)+'</span><span class="arr" aria-hidden="true">▾</span></summary><div class="inner"><p>'+esc(u.desc)+'</p><div class="chips">'+u.sem.map(function(n){return '<button data-w="'+n+'" aria-label="Abrir semana '+n+'">Semana '+n+'</button>'}).join('')+'</div></div></details>'}).join('');
+document.querySelectorAll('#uni .chips button').forEach(function(b){b.onclick=function(){openWeek(+b.dataset.w,true)}});
+/* indicadores */
+$('#ind').innerHTML=D.indic.map(function(g){return '<details class="unc indd u-'+g.color+'"><summary><span class="nm" aria-hidden="true">'+g.emoji+'</span><h3>'+esc(g.comp)+'</h3><span class="rngs">'+g.items.length+(g.items.length>1?' indicadores':' indicador')+'</span><span class="arr" aria-hidden="true">▾</span></summary><div class="inner"><ul class="indl">'+g.items.map(function(i){
+  var wk=i.w==='todas'?'Todas las semanas':(i.w.length===1?'Semana ':'Semanas ')+i.w.join(', ');
+  return '<li><p class="kid">'+esc(i.k)+'</p><p class="off"><b>Indicador:</b> '+esc(i.t)+'</p><span class="wk">'+wk+'</span></li>'}).join('')+'</ul></div></details>'}).join('');
+/* integración */
+var ov2=$('#ov2'),last2=null;
+function openInt(){last2=document.activeElement;ov2.classList.add('open');ov2.scrollTop=0;document.body.style.overflow='hidden';setTimeout(function(){$('#close2').focus()},30)}
+function closeInt(){ov2.classList.remove('open');if(!ov.classList.contains('open'))document.body.style.overflow='';last2&&last2.focus&&last2.focus()}
+$('#intBtn').onclick=openInt;$('#close2').onclick=closeInt;
+ov2.addEventListener('click',function(e){if(e.target===ov2)closeInt()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov2.classList.contains('open'))closeInt()});
+/* examen jugado */
+var QZ=D.quiz,QK='ef3-p1-quiz15',TK='ef3-p1-escrito',best=0;
+try{best=+localStorage.getItem(QK)||0}catch(e){}
+var qs={i:-1,score:0,picked:null};
+function drawQuiz(){
+  var box=$('#quiz');if(!box)return;var h;
+  if(qs.i<0){
+    h='<h3>🎮 Examen jugado del período</h3><p style="margin:0 0 12px">'+QZ.length+' retos: los primeros 10 sobre lo que aprendiste en las semanas 1 a 9 y los últimos 5 sobre responsabilidad, autoestima, amistad, dignidad y cuidado de la vida. ¡Cada acierto es una estrella! Al final escribirás tu respuesta a la gran pregunta del año.'+(best?' Tu mejor puntaje: <b>'+best+' ⭐</b>':'')+'</p><button class="bigbtn" id="qgo">¡Empezar el examen!</button>';
+  }else if(qs.i>=QZ.length){
+    var s=qs.score,r=s/QZ.length,msg=r>=.9?'¡Campeón de campeones!':r>=.7?'¡Excelente trabajo!':r>=.5?'¡Muy bien, sigue practicando!':'¡Buen intento! Repasa y vuelve a jugar.',saved='';try{saved=localStorage.getItem(TK)||''}catch(e){}
+    h='<div class="qres"><div class="st" aria-hidden="true">'+'⭐'.repeat(s)+'<span style="opacity:.25">'+'⭐'.repeat(QZ.length-s)+'</span></div><div class="big2">'+s+' de '+QZ.length+' · '+msg+'</div>'+(s>=best&&s>0?'<p style="margin:0 0 10px">🏅 ¡Nuevo mejor puntaje!</p>':'')+'<div class="qw"><h4>✍️ Mi respuesta escrita</h4><p>Con tus palabras: <b>¿de qué manera cuidar nuestro cuerpo, ser amigos y respetar a los demás nos ayuda a crecer juntos y a cuidar nuestra comunidad?</b></p><textarea class="qtxt" id="qtxt" placeholder="Escribe aquí tu respuesta…" aria-label="Mi respuesta escrita">'+esc(saved)+'</textarea><p style="font-size:14px;color:var(--ink2)">Se guarda en este dispositivo. Muéstrasela a tu profe.</p></div><button class="bigbtn alt" id="qgo" style="margin-top:10px">Jugar otra vez</button></div>';
+  }else{
+    var q=QZ[qs.i],opts=q.t==='vf'?['Verdadero','Falso']:q.o,ans=q.t==='vf'?(q.a?0:1):q.a;
+    h='<span class="qtag">'+esc(q.tag||'')+'</span><div class="qtop"><span>Reto '+(qs.i+1)+' de '+QZ.length+'</span><span>⭐ '+qs.score+'</span></div><div class="qbar"><span style="width:'+(qs.i/QZ.length*100)+'%"></span></div><p class="qq">'+(q.t==='vf'?'¿Verdadero o falso? ':'')+esc(q.q)+'</p><div class="opts">'+
+    opts.map(function(o,k){var c='';if(qs.picked!==null){if(k===ans)c=' good';else if(k===qs.picked)c=' bad'}return '<button class="opt'+c+'" data-k="'+k+'"'+(qs.picked!==null?' disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'+
+    (qs.picked!==null?'<p class="fb" role="status">'+(qs.picked===ans?'✅ ¡Correcto! ':'💡 Casi. ')+esc(q.e)+'</p><div style="margin-top:12px"><button class="bigbtn alt" id="qnext">'+(qs.i===QZ.length-1?'Ver mi resultado':'Siguiente reto →')+'</button></div>':'');
+  }
+  box.innerHTML=h;
+  var tx=$('#qtxt',box);if(tx)tx.oninput=function(){try{localStorage.setItem(TK,tx.value)}catch(e){}};
+  var g=$('#qgo',box);if(g)g.onclick=function(){QZ.forEach(function(q){if(q.t!=='mc')return;var c=q.o[q.a],o=q.o.slice().sort(function(){return Math.random()-.5});q.o=o;q.a=o.indexOf(c)});qs={i:0,score:0,picked:null};drawQuiz()};
+  box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+    var q=QZ[qs.i],ans=q.t==='vf'?(q.a?0:1):q.a;qs.picked=+b.dataset.k;if(qs.picked===ans)qs.score++;drawQuiz();var n=$('#qnext');n&&n.focus()}});
+  var nx=$('#qnext',box);if(nx)nx.onclick=function(){qs.i++;qs.picked=null;
+    if(qs.i>=QZ.length){if(qs.score>best){best=qs.score;try{localStorage.setItem(QK,best)}catch(e){}}if(qs.score/QZ.length>=.7)boom()}drawQuiz()};
+}
+/* semana */
+var cur=0,tab=1,ov=$('#ov'),sheet=$('#sheet'),lastFocus=null;
+function openWeek(n,push){
+  var w=W[n-1];cur=n;tab=1;lastFocus=document.activeElement;
+  render();ov.classList.add('open');ov.scrollTop=0;document.body.style.overflow='hidden';
+  if(push)try{history.replaceState(null,'','#semana-'+n)}catch(e){}
+  setTimeout(function(){var x=$('.close',sheet);x&&x.focus()},30);
+}
+function closeWeek(){ov.classList.remove('open');document.body.style.overflow='';
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+function steps(list){return '<ol class="steps">'+list.map(function(s,i){return '<li><b>'+(i+1)+'</b><span>'+esc(s)+'</span></li>'}).join('')+'</ol>'}
+function teacherSession(s,i){
+  return '<h5>Clase '+i+' · '+esc(s.unidad)+'</h5><p><b>Tópico:</b> '+esc(s.topico)+'</p>'+
+   (s.previa?'<p><b>Actividad previa:</b> '+esc(s.previa)+'</p>':'')+
+   '<p><b>Etapa 1:</b> normalización del grupo, revisión del uniforme e indicaciones.</p><p><b>Etapa 2:</b></p><ul>'+s.etapa2.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+   '<p><b>Etapa 3:</b> conclusiones, estiramiento, hidratación y vuelta a la calma.</p><p><b>Modelo:</b> Nº2 · <b>Recursos:</b> '+esc(s.recursos.join(' · '))+'</p><p><b>Acto evaluativo:</b> '+esc(s.evaluativo)+'</p>';
+}
+function render(){
+  var w=W[cur-1],c=tab===1?w.c1:w.c2,mats=w.mats;
+  var h='<div class="u-'+w.unit+'" style="--c:var(--'+w.unit+')">'+
+  '<div class="shead"><button class="close" aria-label="Cerrar">✕</button><div class="tp"><span class="pill">SEMANA '+w.n+' de 13</span><span class="pill" style="background:rgba(0,0,0,.35)">'+UNITS[w.unit]+'</span></div>'+
+  '<h2 id="oTitle">'+esc(w.titulo)+'</h2><p>'+esc(w.sub)+'</p><span class="big" aria-hidden="true">'+w.emoji+'</span></div>'+
+  '<div class="sbody">'+
+  (w.antes?'<div class="reto" style="background:var(--pink)"><h4>📝 Antes de la clase</h4><p>'+esc(w.antes)+'</p></div>':'')+
+  (w.n===10?'<div class="quiz" id="quiz"></div>':'')+
+  '<div class="tabs" role="tablist"><button class="tab" role="tab" data-t="1" aria-selected="'+(tab===1)+'">Clase 1</button><button class="tab" role="tab" data-t="2" aria-selected="'+(tab===2)+'">Clase 2</button></div>'+
+  '<div class="clase" role="tabpanel"><h3>'+esc(c[0])+'</h3>'+steps(c[1])+'</div>'+
+  '<div class="cols"><div class="mini-card"><h4>🎒 Lo que necesitamos</h4><ul>'+w.mats.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul></div>'+
+  '<div class="mini-card"><h4>🔑 Palabra clave: '+esc(w.clave[0])+'</h4><p>'+esc(w.clave[1])+'</p></div>'+
+  '<div class="mini-card"><h4>⭐ ¿Cómo me evalúan?</h4><p>'+esc(w.evalua)+'</p></div></div>'+
+  '<div class="reto"><h4>🏠 Reto para casa</h4><p>'+esc(w.reto)+'</p></div>'+
+  '<div class="tdoc"><h4>👩‍🏫 Plan del docente · Semana '+w.n+'</h4><h5>Indicadores de desempeño</h5><ul>'+w.inds.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+teacherSession(w.s1,1)+teacherSession(w.s2,2)+'</div>'+
+  '<div class="sellar"><div class="nav2"><button class="chipbtn" id="prev" '+(cur===1?'disabled style="opacity:.4"':'')+'>← Anterior</button><button class="chipbtn" id="next" '+(cur===13?'disabled style="opacity:.4"':'')+'>Siguiente →</button></div>'+
+  '<button class="bigbtn '+(done[w.n]?'alt':'')+'" id="seal">'+(done[w.n]?'✓ Semana sellada (toca para quitar)':'¡Lo logré! Sellar semana')+'</button></div>'+
+  '</div></div>';
+  sheet.innerHTML=h;
+  if(cur===10)drawQuiz();
+  $('.close',sheet).onclick=closeWeek;
+  sheet.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){tab=+b.dataset.t;render();var t=sheet.querySelector('.tab[aria-selected=true]');t&&t.focus()}});
+  var p=$('#prev'),nx=$('#next');
+  p.onclick=function(){if(cur>1){cur--;tab=1;render();ov.scrollTop=0}};
+  nx.onclick=function(){if(cur<13){cur++;tab=1;render();ov.scrollTop=0}};
+  $('#seal').onclick=function(){
+    if(done[cur]){delete done[cur]}else{done[cur]=1;boom()}
+    save();refresh();render();
+    var all=Object.keys(done).length===13;if(all)boom(true);
+  };
+}
+ov.addEventListener('click',function(e){if(e.target===ov)closeWeek()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))closeWeek()});
+function fromHash(){var m=/^#semana-(\d+)$/.exec(location.hash);if(m&&+m[1]>=1&&+m[1]<=13)openWeek(+m[1],false)}
+window.addEventListener('hashchange',function(){if(!location.hash)ov.classList.contains('open')&&closeWeek();else fromHash()});
+fromHash();
+
+$('#reset').onclick=function(){if(confirm('¿Seguro que quieres borrar todos tus sellos?')){done={};save();refresh()}};
+
+/* vista docente */
+var teachBox=$('#teach');
+teachBox.innerHTML='<h3>👩‍🏫 Plan del período (docente)</h3><p><b>Eje:</b> '+esc(D.eje)+'</p><p><b>Componentes temáticos:</b></p><ul>'+D.componentes.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p><b>Indicador motriz:</b> '+esc(D.indMotriz)+'</p><p><b>Distribución de las 13 semanas:</b></p><ul>'+D.distribucion.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+$('#docBtn').onclick=function(){var on=document.body.classList.toggle('hide-doc');this.setAttribute('aria-pressed',String(!on))};
+
+/* ruleta */
+var G=[
+ ['🔢','Golosa (rayuela)','Dibuja casillas con tiza, salta a un pie y a dos pies y lanza tu ficha sin pisar las rayas.','Afuera o en el pasillo'],
+ ['🥔','Carrera de costales','Métete en un costal, salta hasta la meta y regresa. ¡Cuidado con el equilibrio!','Afuera, en el piso plano'],
+ ['🥄','Huevo y cuchara','Lleva una pelotica sobre una cuchara hasta la meta sin que se caiga.','Patio o corredor'],
+ ['🪢','Saltar la cuerda','Cuenta cuántos saltos seguidos logras. Prueba pies juntos, alternos y a un pie.','Patio o sala despejada'],
+ ['🦵','Carrera de tres pies','Une tu pierna con la de tu pareja con una cinta suave y caminen o corran sincronizados.','Con un amigo o familiar, afuera'],
+ ['🎯','Juego de la rana','Haz una caja con huecos y lanza fichas o tapas; cada hueco da un puntaje distinto.','En casa, con una caja'],
+ ['🏃','La lleva','Uno persigue y los demás corren; a quien toque, ahora la lleva. Prueba la versión congelados.','Con varios amigos, afuera'],
+ ['🎈','Ponchados','Lanza un balón blando por debajo de la cintura para «ponchar» a los demás. Nunca a la cara.','Afuera, con adultos cerca'],
+ ['🪀','Yoyo o balero','Practica subir y bajar el yoyo o atrapar la bola en el vaso del balero.','En casa'],
+ ['🥁','Rondas','Canta y baila una ronda tradicional como «El puente está quebrado» con tu familia.','En casa o en el patio']
+];
+var spinning=false;
+$('#spin').onclick=function(){
+  if(spinning)return;spinning=true;var i=0,t=0,final=Math.floor(Math.random()*G.length);
+  var iv=setInterval(function(){var g=G[Math.floor(Math.random()*G.length)];$('#rEmoji').textContent=g[0];$('#rName').textContent=g[1];
+    if(++t>12){clearInterval(iv);var f=G[final];$('#rEmoji').textContent=f[0];$('#rName').textContent=f[1];$('#rText').textContent=f[2];$('#rWhere').textContent='📍 '+f[3];spinning=false}},90);
+};
+
+/* confeti */
+var cv=$('#fx'),cx=cv.getContext('2d'),P=[],raf=0;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function boom(big){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var cols=['#F2542D','#FFB400','#0E9F94','#6A47E0','#FF6FA5'],n=big?220:70;
+  for(var i=0;i<n;i++)P.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*(big?18:12),vy:-Math.random()*(big?18:13)-4,r:Math.random()*7+4,c:cols[i%5],a:Math.random()*6,life:0});
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(function(p){p.life++;p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore();return p.y<cv.height+20&&p.life<140});
+  raf=P.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+})();
+</script>
+</body>
+</html>
